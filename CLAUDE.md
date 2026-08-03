@@ -27,7 +27,8 @@ see the [README](README.md#markdown-soft-wrapping-in-the-ide) for how to enable 
 
 ## Known gotchas
 
-- After upgrading the Gradle wrapper, `jvmTest` may fail with `NoSuchFileException: build/test-results/jvmTest/binary/in-progress-results-generic.bin`, because the results of the previous Gradle version are stale — delete `build/test-results` (or run `clean`) and retry.
+- After upgrading the Gradle wrapper, tests may fail with `NoSuchFileException: build/test-results/.../in-progress-results-generic.bin`, because the results of the previous Gradle version are stale — delete `build/test-results` (or run `clean`) and retry.
+- `jsBrowserTest` runs in headless Chrome, so a Chrome/Chromium installation is required for `./gradlew build` to pass.
 
 ## Anti-patterns to avoid
 

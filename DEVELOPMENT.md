@@ -38,5 +38,17 @@ then apply the staged changes with:
 > [!NOTE]
 > The plugin is configured in [build.gradle.kts](build.gradle.kts)
 > to preserve the manual ordering of `libs.versions.toml` (`sortByKey = false`),
-> and to keep the `kotlinTarget`, `javaTarget`, and `asm` version constants,
-> which have no `version.ref` and would otherwise be removed as unused.
+> and to keep the `kotlinTarget` version constant,
+> which has no `version.ref` and would otherwise be removed as unused.
+
+## Update the yarn lock file
+
+The npm dependencies of the Kotlin/JS toolchain are pinned in
+[kotlin-js-store/yarn.lock](kotlin-js-store/yarn.lock).
+When the Kotlin version changes, the build fails with
+`Lock file was changed. Run the kotlinUpgradeYarnLock task to actualize lock file`.
+Regenerate and commit it with:
+
+```shell
+./gradlew kotlinUpgradeYarnLock
+```
